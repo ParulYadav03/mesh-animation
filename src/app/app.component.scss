@@ -1,0 +1,116 @@
+:host { display: block; }
+
+.stage {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  perspective: 1000px; /* for subtle 3D parallax */
+  background: #010214; /* fallback */
+}
+
+/* background image */
+.bg {
+  position: absolute;
+  inset: 0;
+  //background: url('/assets/headd.png') center left/cover no-repeat;
+ background-color: black;
+  transform-origin: center;
+  transition: transform 0.12s linear;
+  z-index: 0;
+  will-change: transform;
+}
+
+/* canvas sits above background */
+.neural-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none; /* mouse passes through */
+}
+
+/* HUD overlay on top of head area */
+.hud {
+  position: absolute;
+  left: 50%;
+  top: 12%;
+  width: 600px;
+  height: 600px;
+  z-index: 6;
+  filter: drop-shadow(0 0 18px rgba(0,200,255,0.9));
+  transform-origin: center;
+  transition: transform 0.12s linear;
+  will-change: transform;
+}
+
+/* scanning line -> subtle gradient moving across brain center */
+.scan-line {
+  position: absolute;
+  left: 14%;
+  top: 22%;
+  width: 320px;
+  height: 6px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent);
+  filter: blur(6px);
+  z-index: 7;
+  animation: scan 3.6s linear infinite;
+  transform-origin: center;
+}
+
+/* scanning animation moves along a small arc: we use translateX for simple move */
+@keyframes scan {
+  0%   { transform: translateX(-40px) scaleX(0.9); opacity: 0.0; }
+  10%  { opacity: 0.3; }
+  50%  { transform: translateX(40px) scaleX(1.02); opacity: 1; }
+  90%  { opacity: 0.3; }
+  100% { transform: translateX(-40px) scaleX(0.9); opacity: 0.0; }
+}
+
+/* floating tech symbols */
+.symbols { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+
+.symbol {
+  position: absolute;
+  width: 42px;
+  border: none;
+  opacity: 0.95;
+  filter: drop-shadow(0 0 8px rgba(0,220,255,0.55));
+  transition: transform 0.12s linear;
+}
+
+/* individually positioned and animated durations */
+.s1 { left: 8%; top: 18%; animation: floaty 6s ease-in-out infinite; }
+.s2 { left: 20%; top: 40%; animation: floaty 8s ease-in-out infinite; }
+.s3 { left: 6%; top: 66%; animation: floaty 9s ease-in-out infinite; }
+
+@keyframes floaty {
+  0% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-18px) rotate(6deg); }
+  100% { transform: translateY(0) rotate(0deg); }
+}
+
+/* typing text box bottom-left-ish */
+.caption {
+  position: absolute;
+  left: 14%;
+  bottom: 12%;
+  z-index: 8;
+  color: #9be9ff;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 18px;
+  text-shadow: 0 0 8px rgba(0,200,255,0.3);
+  pointer-events: none;
+}
+
+.typewriter { display: inline-block; }
+.cursor {
+  display: inline-block;
+  margin-left: 3px;
+  color: #9be9ff;
+  opacity: 1;
+  animation: blink 1s steps(2, start) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+/* parallax subtle transform for HUD / BG handled in TS */
